@@ -1,4 +1,4 @@
-<!-- última-sessão: 13/09/2026 — design system completo (v0.3.0) -->
+<!-- última-sessão: 19/12/2026 — seleção correta da aba de registros na importação Excel -->
 # AGENTS.md — Histórico Completo do Projeto
 
 ## Regras de Ouro
@@ -447,3 +447,20 @@
 ### Typecheck
 - Build: OK
 - Lint: OK (7 erros pré-existentes)
+
+---
+
+## Sessão: 19/12/2026 — Seleção da aba de registros na importação Excel
+
+### O que foi feito
+- Importador passa a priorizar a aba `DBregistros`.
+- Para nomes de aba diferentes, identifica a planilha pelos cabeçalhos Tempo, Prova e Estilo.
+- Corrige a leitura de estilo quando o arquivo tem a aba de cadastro `DBalunos` antes da aba de registros.
+
+### Arquivos
+- `src/utils/excel.js` (seleção da aba de registros)
+- `CHANGELOG.md` (alteração não lançada)
+- `AGENTS.md` (sessão adicionada)
+
+### Verificação
+- `npm run build`: OK

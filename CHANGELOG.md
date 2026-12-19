@@ -6,6 +6,8 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
+### Fixed
+- Importação Excel agora seleciona a aba `DBregistros` ou identifica a aba pelos cabeçalhos de tempo, prova e estilo.
 
 ## [v0.3.0] - 13/09/2026
 ### Changed

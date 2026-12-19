@@ -150,7 +150,14 @@ export async function parseExcelFile(file) {
     const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.load(arrayBuffer);
 
-    const worksheet = workbook.worksheets[0];
+    // Prefere a aba de registros quando a planilha também contém cadastro de alunos.
+    // Caso o nome da aba varie, procura pelos cabeçalhos característicos dos tempos.
+    const worksheet = workbook.getWorksheet('DBregistros') || workbook.worksheets.find((sheet) => {
+      const headers = sheet.getRow(1).values
+        .slice(1)
+        .map((value) => normalizeHeader(String(value ?? '').trim()));
+      return headers.includes('tempo') && headers.includes('prova') && headers.includes('estilo');
+    }) || workbook.worksheets[0];
     if (!worksheet) {
       throw new Error('Nenhuma planilha encontrada no arquivo');
     }
