@@ -8,6 +8,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ## [Unreleased]
 ### Fixed
 - Importação Excel agora seleciona a aba `DBregistros` ou identifica a aba pelos cabeçalhos de tempo, prova e estilo.
+- Importação não interpreta mais horários numéricos da aba de alunos como datas e preserva o dia correto em datas Excel no fuso de Brasília.
 
 ## [v0.3.0] - 13/09/2026
 ### Changed

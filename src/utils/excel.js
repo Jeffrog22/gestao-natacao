@@ -32,9 +32,11 @@ function excelDateToISO(excelVal) {
   }
 
   if (excelVal instanceof Date) {
-    const year = excelVal.getFullYear();
-    const month = String(excelVal.getMonth() + 1).padStart(2, '0');
-    const day = String(excelVal.getDate()).padStart(2, '0');
+    // ExcelJS pode representar datas como meia-noite UTC; usar getters locais
+    // desloca um dia em fusos negativos (ex.: Brasília).
+    const year = excelVal.getUTCFullYear();
+    const month = String(excelVal.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(excelVal.getUTCDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   }
 
@@ -157,9 +159,9 @@ export async function parseExcelFile(file) {
         .slice(1)
         .map((value) => normalizeHeader(String(value ?? '').trim()));
       return headers.includes('tempo') && headers.includes('prova') && headers.includes('estilo');
-    }) || workbook.worksheets[0];
+    });
     if (!worksheet) {
-      throw new Error('Nenhuma planilha encontrada no arquivo');
+      throw new Error('Não encontrei uma aba de registros com as colunas Tempo, Prova e Estilo. Selecione a aba DBregistros.');
     }
 
     // Lê cabeçalhos da linha 1

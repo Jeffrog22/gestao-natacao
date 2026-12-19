@@ -464,3 +464,8 @@
 
 ### Verificação
 - `npm run build`: OK
+
+### Correção adicional — 19/12/2026
+- Não usar a primeira aba como fallback quando não houver cabeçalhos de registros; exibir erro claro pedindo `DBregistros`.
+- Converter datas Excel com getters UTC para evitar deslocamento de um dia em fusos negativos.
+- Build: OK.
